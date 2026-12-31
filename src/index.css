@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    background-color: #0e0722;
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Outfit', system-ui, sans-serif;
+  }
+}
+
+/* Safe area helpers */
+.pt-safe {
+  padding-top: max(12px, var(--safe-top));
+}
+.pb-safe {
+  padding-bottom: max(16px, var(--safe-bottom));
+}
+.px-safe {
+  padding-left: max(16px, var(--safe-left));
+  padding-right: max(16px, var(--safe-right));
+}
+
+/* Party-game animated gradients & effects */
+.bg-bollywood-canvas {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(236, 72, 153, 0.36), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 90% 10%, rgba(56, 189, 248, 0.28), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 105%, rgba(249, 115, 22, 0.28), transparent 65%),
+    linear-gradient(160deg, #100829 0%, #1d0c46 42%, #130b2e 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.glass-card-strong {
+  background: rgba(24, 14, 54, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes floatAlt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-3deg); }
+}
+
+@keyframes spotlightSweep {
+  0%, 100% { transform: rotate(-18deg); opacity: 0.22; }
+  50% { transform: rotate(18deg); opacity: 0.36; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 24px rgba(249, 115, 22, 0.45), 0 8px 32px rgba(236, 72, 153, 0.35); }
+  50% { box-shadow: 0 0 42px rgba(250, 204, 21, 0.65), 0 12px 42px rgba(236, 72, 153, 0.55); }
+}
+
+@keyframes cardIn {
+  0% { opacity: 0; transform: scale(0.84) translateY(28px) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+}
+
+@keyframes cardCorrectOut {
+  0% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.06) translateY(-110px) rotate(6deg); }
+}
+
+@keyframes cardSkipOut {
+  0% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.92) translateY(110px) rotate(-6deg); }
+}
+
+@keyframes screenFade {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(0.5); opacity: 0; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+.animate-float-alt { animation: floatAlt 6.5s ease-in-out infinite; }
+.animate-spotlight { animation: spotlightSweep 9s ease-in-out infinite; transform-origin: top center; }
+.animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+.animate-card-in { animation: cardIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-card-correct { animation: cardCorrectOut 0.28s ease-in forwards; }
+.animate-card-skip { animation: cardSkipOut 0.28s ease-in forwards; }
+.animate-screen-fade { animation: screenFade 0.28s ease-out both; }
+.animate-pop-bounce { animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-spin-slow { animation: spinSlow 24s linear infinite; }
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* Scrollbar & smooth touch scrolling polish */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Active tap bounce */
+.tap-bounce {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+}
+.tap-bounce:active {
+  transform: scale(0.95);
+}
+
+/* Button primary glossy shine */
+.btn-party {
+  background: linear-gradient(135deg, #facc15 0%, #fb923c 45%, #ec4899 100%);
+  color: #16072b;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-party:hover {
+  filter: brightness(1.06);
+}
